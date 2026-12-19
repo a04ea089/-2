@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ふゆやすみ チェックひょう</title>
+<meta name="claude:search" content="冬休みの宿題・練習の予定を日ごとに並べたチェック表。項目や番号をタップしてチェックすると、全体と科目ごとの進み具合に合わせてパパの顔のイラスト（または写真のパズル）が少しずつ完成し、科目ごとの進み具合もバーで表示される。毎日することは日付ごとのマスで記録する。iPad向けの子ども用チェックリスト。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1733);--ink:light-dark(#14286e,#e8edff);--blue:light-dark(#1f45c8,#7f9cff);--soft:light-dark(#eef2ff,#1a2550);--line:light-dark(#c9d3f5,#33407a);--red:#e2352c;--sun:light-dark(#ffd84a,#ffcf33);--done:light-dark(#e9f9ee,#163a26);--ok:light-dark(#1d9a4a,#5fd68a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:900}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#1f45c8;color:#fff;padding:22px 0 26px}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center}
+header h1{font-size:clamp(30px,4.6vw,48px)}
+.sub{margin:6px 0 14px;font-weight:700;opacity:.92}
+.facebox{width:230px;text-align:center}
+.face{width:230px;height:230px;border-radius:28px;background:#fff;position:relative;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.face svg{width:100%;height:100%;display:block}
+.face .pt{opacity:0;transform-origin:100px 110px;transition:opacity .5s,transform .5s;transform:scale(.85)}
+.face .pt.on{opacity:1;transform:scale(1)}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(10,1fr)}
+.tiles i{background:#dfe6ff;border:1px solid #fff;transition:opacity .5s,transform .5s}
+.tiles i:nth-child(odd){background:#cdd8ff}
+.tiles i.off{opacity:0;transform:scale(.3) rotate(25deg)}
+.pc{font-size:40px;font-weight:900;line-height:1;margin-top:10px}
+.nx{font-size:15px;font-weight:700;margin-top:4px}
+.ph{margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.ph button,.ph label{font-size:13px;font-weight:700;background:rgba(255,255,255,.18);border:0;border-radius:99px;padding:8px 12px;color:#fff;cursor:pointer;min-height:36px}
+.sync{font-size:13px;opacity:.85;margin-top:10px}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 22px}
+.bar{font-size:15px;font-weight:700}
+.bar div{display:flex;justify-content:space-between}
+.bar i{display:block;height:12px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:3px}
+.bar i span{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .4s}
+@media(max-width:620px){.top{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<header>
+ <div class="wrap top">
+  <div class="facebox">
+   <div class="face" id="face" aria-label="パパの かお">
+    <svg viewBox="0 0 200 200" id="drawn">
+     <ellipse cx="100" cy="108" rx="64" ry="74" fill="none" stroke="#c9d3f5" stroke-width="3" stroke-dasharray="6 7"/>
+     <g class="pt"><path d="M28 200 Q36 168 100 170 Q164 168 172 200Z" fill="#1f45c8"/><path d="M84 170 L100 188 L116 170Z" fill="#fff"/></g>
+     <g class="pt"><ellipse cx="38" cy="112" rx="13" ry="19" fill="#f6c9a3" stroke="#3a2a1e" stroke-width="3"/><ellipse cx="162" cy="112" rx="13" ry="19" fill="#f6c9a3" stroke="#3a2a1e" stroke-width="3"/></g>
+     <g class="pt"><ellipse cx="100" cy="108" rx="62" ry="72" fill="#f8d4b2" stroke="#3a2a1e" stroke-width="3.5"/></g>
+     <g class="pt"><path d="M38 100 Q34 34 100 30 Q166 34 162 100 Q156 66 132 60 Q118 76 92 66 Q76 76 60 66 Q44 76 38 100Z" fill="#33241a"/></g>
+     <g class="pt" stroke="#33241a" stroke-width="6" stroke-linecap="round" fill="none"><path d="M62 88 Q74 80 88 86"/><path d="M112 86 Q126 80 138 88"/></g>
+     <g class="pt"><ellipse cx="76" cy="106" rx="13" ry="11" fill="#fff" stroke="#3a2a1e" stroke-width="3"/><ellipse cx="124" cy="106" rx="13" ry="11" fill="#fff" stroke="#3a2a1e" stroke-width="3"/></g>
+     <g class="pt"><circle cx="77" cy="107" r="6.5" fill="#1b1b1b"/><circle cx="123" cy="107" r="6.5" fill="#1b1b1b"/><circle cx="79" cy="105" r="2" fill="#fff"/><circle cx="125" cy="105" r="2" fill="#fff"/></g>
+     <g class="pt"><path d="M100 112 Q94 128 98 132 Q102 134 106 131" fill="none" stroke="#b47a52" stroke-width="4" stroke-linecap="round"/></g>
+     <g class="pt"><path d="M74 144 Q100 168 126 144 Q100 152 74 144Z" fill="#d9423a" stroke="#3a2a1e" stroke-width="3" stroke-linejoin="round"/></g>
+     <g class="pt"><ellipse cx="60" cy="134" rx="11" ry="7" fill="#ff8fa0" opacity=".6"/><ellipse cx="140" cy="134" rx="11" ry="7" fill="#ff8fa0" opacity=".6"/></g>
+     <g class="pt" fill="#ffc400"><path d="M24 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M176 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M172 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+    </svg>
+   </div>
+   <div class="pc" id="pct">0%</div>
+   <div class="nx" id="left"></div>
+   <div class="ph" id="ph"></div>
+  </div>
+  <div>
+   <h1>ふゆやすみ チェックひょう</h1>
+   <p class="sub" id="msg">おわったら タップして ☑ しよう！ パパの かおが できていくよ</p>
+   <div class="bars" id="bars"></div>
+   <div class="sync" id="sync">きろくを よみこみちゅう…</div>
+  </div>
+ </div>
+</header>
+
+<style>
+main{padding:22px 0 40px}
+h2{font-size:26px;margin:18px 0 12px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--red)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{border:3px solid var(--line);border-radius:20px;padding:14px 16px 10px;background:var(--bg);position:relative;transition:background .3s,border-color .3s}
+.card.today{border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 22%,transparent)}
+.card.full{background:var(--done);border-color:var(--ok)}
+.card h3{font-size:24px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-right:64px}
+.card h3 small{font-size:15px;font-weight:700;opacity:.75}
+.tag{font-size:14px;background:var(--red);color:#fff;border-radius:99px;padding:2px 10px;font-weight:900}
+.cnt{position:absolute;right:14px;top:14px;font-weight:900;font-size:15px;color:var(--blue)}
+.hm{position:absolute;right:6px;top:4px;width:62px;height:62px;display:none}
+.card.full .hm{display:block;animation:pop .5s}
+.card.full .cnt{display:none}
+@keyframes pop{0%{transform:scale(.2) rotate(-40deg)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.task{padding:10px 0;border-top:2px dashed var(--line)}
+.task:first-of-type{border-top:0}
+.chk{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;text-align:left;width:100%;min-height:44px;font-weight:700;font-size:18px}
+.box{flex:none;width:32px;height:32px;border:3px solid var(--blue);border-radius:8px;display:grid;place-content:center;background:var(--bg)}
+.box svg{width:24px;height:24px;opacity:0;transform:scale(.4);transition:.2s}
+.on .box{background:var(--blue)}
+.on .box svg{opacity:1;transform:scale(1)}
+.on .tt{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px;opacity:.6}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 0 42px}
+.grp span{width:4.2em;font-weight:700;font-size:16px}
+.num{width:48px;height:48px;border-radius:50%;border:3px solid var(--blue);background:var(--bg);font-weight:900;font-size:20px;color:var(--blue);transition:.2s}
+.num.on{background:var(--blue);color:#fff;box-shadow:inset 0 0 0 3px var(--bg)}
+.tt{flex:1}
+</style>
+<main class="wrap">
+ <h2>ひにちごとの よてい</h2>
+ <div class="days" id="days"></div>
+
+<style>
+.daily{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.dt{border:3px solid var(--line);border-radius:16px;padding:8px 10px 10px;position:relative;transition:background .3s,border-color .3s}
+.dt.today{border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 22%,transparent)}
+.dt.full{background:var(--done);border-color:var(--ok)}
+.dt h3{font-size:20px;display:flex;gap:6px;align-items:baseline}
+.dt h3 small{font-size:14px;opacity:.75}
+.dt .hm{width:44px;height:44px;right:2px;top:0}
+.dt.full .hm{display:block;animation:pop .5s}
+.dt .chk{font-size:16px;min-height:44px;padding:2px 0}
+.dt .box{width:28px;height:28px}
+.dt .box svg{width:20px;height:20px}
+.note{font-size:14px;opacity:.75;margin:-4px 0 12px}
+.reset{margin-top:34px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.reset button{border:2px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 16px;min-height:44px}
+.reset .danger{background:var(--red);color:#fff;border-color:var(--red)}
+#confirm{display:none;gap:10px;align-items:center;flex-wrap:wrap}
+</style>
+ <h2>まいにち すること</h2>
+ <p class="note">けいさんカード：たしざん①② ・ ひきざん①②</p>
+ <div class="daily" id="daily"></div>
+
+ <div class="reset">
+  <button id="ex">きろくを ファイルに ほぞん</button><label style="border:2px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer">ファイルから よみこむ<input type="file" accept=".json,application/json" id="im" hidden></label>
+  <button id="rs">チェックを ぜんぶ けす</button>
+  <span id="confirm">ほんとうに けしますか？ <button class="danger" id="yes">けす</button><button id="no">やめる</button></span>
+ </div>
+</main>
+
+<script>
+{
+const okPhoto=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:null;
+const W=['にち','げつ','か','すい','もく','きん','ど'];
+const T=(t,groups)=>({t,groups});
+const PLAN=[
+ {d:'2026-12-22',tasks:[T('ふゆのトライ',[['こくご',[1,2]],['さんすう',[1,2]]]),T('けいさんトレーニング',[['かん字',[1,2]],['けいさん',[1,2]]]),T('けんばんハーモニカの れんしゅう')]},
+ {d:'2026-12-23',tasks:[T('ふゆのトライ',[['こくご',[3,4]],['さんすう',[3,4]]]),T('けいさんトレーニング',[['かん字',[3,4]],['けいさん',[3,4]]]),T('けんばんハーモニカの れんしゅう')]},
+ {d:'2026-12-24',tasks:[T('ふゆのトライ',[['こくご',[5,6,7]],['さんすう',[5,6]]]),T('けいさんトレーニング',[['かん字',[5,6]],['けいさん',[5,6]]]),T('けんばんハーモニカ れんしゅう')]},
+ {d:'2026-12-25',tasks:[T('ふゆのトライ',[['こくご',[8,9]],['さんすう',[7,8]]]),T('けいさんトレーニング',[['かん字',[7]],['けいさん',[7]]]),T('けんばんハーモニカ れんしゅう')]},
+ {d:'2026-12-26',tasks:[T('ふゆのトライ',[['こくご',[10]],['さんすう',[9,10]]]),T('けんばんハーモニカの れんしゅう'),T('こうかを うたいましょう'),T('にこにこ だいさくせん'),T('どくしょ')]},
+ {d:'2026-12-27',end:'2027-01-11',tasks:[T('けんばんハーモニカ'),T('こうか 2ばん'),T('にこにこ 大さくせん'),T('どくしょ'),T('はいくを かんがえる')]}
+];
+const DAILY=['ひとことにっき','けいさんカード','くもんの しゅくだい'];
+const KEY='fuyuyasumi-check-2026';
+let S={},photo=null,loaded=true,ref=null,assets=true,writing=false,again=false;const pre={};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}')||{};if(o.S){S=o.S;photo=okPhoto(o.photo)}else S=o}catch(e){S={}}
+const hot=window.claude?.hot;
+if(hot?.data?.S&&!Object.keys(S).length)S=hot.data.S;
+hot?.snapshot?.(()=>({S}));
+const okPhoto0=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:null;
+const okId=v=>typeof v==='string'&&/^[\w.:-]{1,200}$/.test(v)?v:null;
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,photo}))}catch(e){setSync('ほぞんに しっぱいしました（しゃしんが おおきすぎるかも）')}};
+const syncEl=document.getElementById('sync');
+const setSync=t=>{syncEl.textContent=t};
+async function push(){return;
+ if(!ref||!loaded)return;
+ if(writing){again=true;return}
+ writing=true;
+ try{await ref.set({S,photo:photo||null});setSync('きろくは ほぞんされています ✓（ほかの きかいでも みられます）')}
+ catch(e){setSync(e?.code==='invalid_argument'?'このアカウントでは きろくを ほぞんできません':'ほぞんに しっぱいしました。もういちど タップしてみてね')}
+ writing=false;
+ if(again){again=false;push()}
+}
+const save=()=>{saveLocal();push()};
+function adopt(d){
+ const s=d&&typeof d.S==='object'&&d.S?d.S:{};
+ S={};for(const k of Object.keys(s))if(s[k])S[k]=1;
+ photo=okPhoto(d?.photo);
+ if(!loaded)for(const [k,v] of Object.entries(pre)){if(v)S[k]=1;else delete S[k]}
+ saveLocal();showPhoto();first=true;render();
+}
+
+const p=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+const now=new Date();const today=iso(now);
+const jp=s=>{const dt=p(s);return{md:(dt.getMonth()+1)+'月'+dt.getDate()+'日',w:W[dt.getDay()]}};
+const CK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const HM='<svg class="hm" viewBox="0 0 100 100" aria-label="はなまる">'+Array.from({length:8},(_,i)=>`<ellipse cx="50" cy="17" rx="13" ry="17" fill="none" stroke="#e2352c" stroke-width="4" transform="rotate(${i*45} 50 50)"/>`).join('')+'<circle cx="50" cy="50" r="22" fill="#fff" stroke="#e2352c" stroke-width="4"/><path d="M50 50m-12 0a12 12 0 1 0 12-12a7 7 0 1 0 6 6" fill="none" stroke="#e2352c" stroke-width="4" stroke-linecap="round"/></svg>';
+
+/* every checkable item: id, card id, category */
+const ITEMS=[];
+const reg=(id,card,cat)=>ITEMS.push({id,card,cat});
+
+let html='';
+PLAN.forEach((day,di)=>{
+ const a=jp(day.d),card='c'+di;
+ const isToday=day.end?(today>=day.d&&today<=day.end):today===day.d;
+ const title=day.end?`${a.md} 〜 ${jp(day.end).md}`:`${a.md} <small>(${a.w})</small>`;
+ html+=`<section class="card${isToday?' today':''}" id="${card}"><h3>${title}${isToday?'<span class="tag">きょう</span>':''}</h3><span class="cnt" data-cnt="${card}"></span>${HM}`;
+ day.tasks.forEach((t,ti)=>{
+  if(t.groups){
+   const tid=`${day.d}|${ti}`;
+   html+=`<div class="task"><div class="chk" data-parent="${tid}" style="cursor:default"><span class="box">${CK}</span><span class="tt">${t.t}</span></div>`;
+   t.groups.forEach(([g,nums],gi)=>{
+    const cat=t.t==='ふゆのトライ'?'トライ '+g:'トレーニング '+g;
+    html+=`<div class="grp"><span>${g}</span>`+nums.map(n=>{const id=`${tid}|${gi}|${n}`;reg(id,card,cat);return `<button class="num" data-id="${id}" data-p="${tid}" aria-label="${g} ${n}">${n}</button>`}).join('')+'</div>';
+   });
+   html+='</div>';
+  }else{
+   const id=`${day.d}|${ti}`;reg(id,card,day.end?'おやすみちゅう':'その日のこと');
+   html+=`<div class="task"><button class="chk" data-id="${id}"><span class="box">${CK}</span><span class="tt">${t.t}</span></button></div>`;
+  }
+ });
+ html+='</section>';
+});
+document.getElementById('days').innerHTML=html;
+
+let dh='';
+for(let dt=p('2026-12-22');iso(dt)<='2027-01-11';dt.setDate(dt.getDate()+1)){
+ const d=iso(dt),a=jp(d),card='m'+d;
+ dh+=`<section class="dt${d===today?' today':''}" id="${card}"><h3>${a.md.replace('月','/').replace('日','')} <small>(${a.w})</small>${d===today?'<span class="tag">きょう</span>':''}</h3>${HM}`+
+  DAILY.map((t,i)=>{const id=`daily|${d}|${i}`;reg(id,card,'まいにち');return `<button class="chk" data-id="${id}"><span class="box">${CK}</span><span class="tt">${t}</span></button>`}).join('')+'</section>';
+}
+document.getElementById('daily').innerHTML=dh;
+
+const CATS=['トライ こくご','トライ さんすう','トレーニング かん字','トレーニング けいさん','まいにち','おやすみちゅう'];
+const CATLABEL={'トライ こくご':'ふゆのトライ こくご','トライ さんすう':'ふゆのトライ さんすう','トレーニング かん字':'けいさん トレーニング かん字','トレーニング けいさん':'けいさん トレーニング けいさん','まいにち':'まいにち すること','おやすみちゅう':'12/27〜1/11 のこと'};
+
+const PARTS=[...document.querySelectorAll('#drawn .pt')];
+const TORDER=(()=>{const a=Array.from({length:110},(_,i)=>i);let s=7;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})();
+let lastDone=0;
+const faceEl=document.getElementById('face'),drawn=document.getElementById('drawn');
+function showPhoto(){
+ faceEl.querySelectorAll('img,.tiles').forEach(e=>e.remove());
+ drawn.style.display=photo?'none':'block';
+ if(photo){
+  const img=document.createElement('img');img.alt='パパ';img.src=photo;
+  const t=document.createElement('div');t.className='tiles';t.innerHTML='<i></i>'.repeat(110);
+  faceEl.append(img,t);
+ }
+ renderPh();
+}
+function renderPh(){
+ const ph=document.getElementById('ph');
+ if(!assets||!loaded){ph.innerHTML='';return}
+ ph.innerHTML=`<label>${photo?'しゃしんを かえる':'パパの しゃしんを えらぶ'}<input type="file" accept="image/*" id="pf" hidden></label>`+(photo?'<button id="pr">イラストに もどす</button>':'');
+ document.getElementById('pf').onchange=e=>{const f=e.target.files[0];if(f)upload(f)};
+ const pr=document.getElementById('pr');if(pr)pr.onclick=()=>{photo=null;save();showPhoto();render()};
+}
+async function upload(f){
+ setSync('しゃしんを ほぞんちゅう…');
+ try{
+  const url=URL.createObjectURL(f);const im=new Image();
+  await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=url});
+  const sz=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=600;
+  c.getContext('2d').drawImage(im,(im.naturalWidth-sz)/2,(im.naturalHeight-sz)/2,sz,sz,0,0,600,600);
+  URL.revokeObjectURL(url);
+  photo=c.toDataURL('image/jpeg',.8);setSync('しゃしんを ほぞんしました ✓');save();showPhoto();render();
+ }catch(e){setSync('しゃしんを ほぞんできませんでした'+(e?.message?'：'+e.message:''))}
+}
+let first=true;
+function render(){
+ document.querySelectorAll('[data-id]').forEach(b=>b.classList.toggle('on',!!S[b.dataset.id]));
+ document.querySelectorAll('[data-parent]').forEach(r=>{
+  const kids=[...document.querySelectorAll(`[data-p="${CSS.escape(r.dataset.parent)}"]`)];
+  r.classList.toggle('on',kids.every(k=>S[k.dataset.id]));
+ });
+ const cards={};
+ ITEMS.forEach(it=>{const c=cards[it.card]??={n:0,d:0};c.n++;if(S[it.id])c.d++});
+ for(const [id,c] of Object.entries(cards)){
+  const el=document.getElementById(id);const was=el.classList.contains('full');
+  const full=c.d===c.n;el.classList.toggle('full',full);
+  const cnt=el.querySelector('[data-cnt]');if(cnt)cnt.textContent=`${c.d}/${c.n}`;
+  if(full&&!was&&!first)cheer();
+ }
+ const total=ITEMS.length,done=ITEMS.filter(i=>S[i.id]).length,pc=Math.round(done/total*100);
+ document.getElementById('pct').textContent=pc+'%';
+ const P=PARTS.length;let need=0;
+ PARTS.forEach((p,i)=>{const th=Math.ceil(total*(i+1)/P),on=done>=th;p.classList.toggle('on',on);if(!on&&!need)need=th-done});
+ const tl=document.querySelectorAll('.tiles i'),show=Math.round(done/total*tl.length);
+ TORDER.forEach((t,k)=>tl[t]&&tl[t].classList.toggle('off',k<show));
+ document.getElementById('left').textContent=done===total?'パパ かんせい！':photo?`かんせいまで あと ${total-done}こ`:`つぎの パーツまで あと ${need}こ`;
+ if(done===total&&lastDone<total&&!first)cheer();
+ lastDone=done;
+ document.getElementById('bars').innerHTML=CATS.map(c=>{
+  const its=ITEMS.filter(i=>i.cat===c),d=its.filter(i=>S[i.id]).length;
+  return `<div class="bar"><div><span>${CATLABEL[c]}</span><span>${d}/${its.length}</span></div><i><span style="width:${d/its.length*100}%"></span></i></div>`;
+ }).join('');
+ const start=p('2026-12-22'),left=Math.round((start-p(today))/864e5);
+ document.getElementById('msg').textContent=done===total?'ぜんぶ おわったね！ すごい！':left>0?`ふゆやすみまで あと ${left}日。おわったら タップして ☑ しよう！`:'おわったら タップして ☑ しよう！';
+ first=false;
+}
+function cheer(){
+ const d=document.createElement('div');
+ d.innerHTML=HM.replace('class="hm"','style="width:min(60vw,320px);height:auto;display:block"');
+ Object.assign(d.style,{position:'fixed',inset:'0',display:'grid',placeContent:'center',pointerEvents:'none',zIndex:9,animation:'pop .5s'});
+ document.body.appendChild(d);setTimeout(()=>d.remove(),1400);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-id]');if(!b)return;
+ const id=b.dataset.id;if(S[id])delete S[id];else S[id]=1;
+ if(!loaded)pre[id]=!!S[id];
+ save();render();
+});
+const cf=document.getElementById('confirm');
+document.getElementById('rs').onclick=()=>cf.style.display='flex';
+document.getElementById('no').onclick=()=>cf.style.display='none';
+document.getElementById('yes').onclick=()=>{for(const k of Object.keys(S))if(!loaded)pre[k]=false;S={};save();cf.style.display='none';first=true;render()};
+showPhoto();render();
+try{navigator.storage?.persist?.()}catch(e){}
+setSync('きろくは このiPadの ブラウザに ほぞんされます。ねんのため ときどき「きろくを ファイルに ほぞん」してね');
+document.getElementById('ex').onclick=()=>{
+ const blob=new Blob([JSON.stringify({app:'fuyuyasumi-2026',S,photo})],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ふゆやすみきろく.json';document.body.append(a);a.click();a.remove();
+};
+document.getElementById('im').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());if(d.app!=='fuyuyasumi-2026')throw 0;adopt(d);setSync('きろくを よみこみました ✓')}catch(x){setSync('このファイルは よみこめません')}
+ e.target.value='';
+};
+const t=document.querySelector('.card.today,.dt.today');
+if(t)setTimeout(()=>t.scrollIntoView({block:'center',behavior:'smooth'}),300);
+}
+</script>
+</body>
+</html>
